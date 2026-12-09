@@ -1,0 +1,13 @@
+{
+  "name": "fmdsp-web",
+  "private": true,
+  "license": "BSD-2-Clause",
+  "scripts": {
+    "build": "make",
+    "dev": "make && wrangler dev",
+    "deploy": "make && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

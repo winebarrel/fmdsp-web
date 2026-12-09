@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMDSP Web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="screen">
+  <canvas id="canvas" width="640" height="400" oncontextmenu="event.preventDefault()"></canvas>
+  <div id="drop-hint">PMD / FMP の曲ファイルをドロップ<br><small>PCM ファイル（.PPC .P86 .PVI .PZI）は曲と一緒にドロップ</small></div>
+</div>
+
+<p id="status" role="status">読み込み中…</p>
+<p id="help-hint"><kbd>?</kbd> 操作説明</p>
+
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="panel">
+    <h2 id="help-title">操作</h2>
+    <dl>
+      <dt>Space / F7</dt><dd>一時停止・再開</dd>
+      <dt>F6</dt><dd>最初から再生</dd>
+      <dt>1〜0, -</dt><dd>FM1〜6 / SSG1〜3 / リズム / ADPCM のミュート切り替え（Shift でソロ、Ctrl で PPZ8）</dd>
+      <dt>= / \</dt><dd>ミュートの反転 / 全解除</dd>
+      <dt>F11 / Shift+F11</dt><dd>左 / 右パネルの表示切り替え</dd>
+      <dt>Ctrl+F1〜F10</dt><dd>配色の切り替え</dd>
+      <dt>Shift+↑↓</dt><dd>コメントのスクロール</dd>
+      <dt>f</dt><dd>フルスクリーン切り替え</dd>
+      <dt>?  / Esc</dt><dd>この画面を開く / 閉じる</dd>
+    </dl>
+    <h2>リズム音源 ROM</h2>
+    <p>リズムパートを鳴らすには MAME 互換の <code>ym2608_adpcm_rom.bin</code>（8192 バイト）をドロップしてください。ブラウザ内に保存され、サーバには送信されません。<span id="rom-status"></span></p>
+    <p class="credits">
+      <a href="https://github.com/winebarrel/fmdsp-web">fmdsp-web</a> は
+      <a href="https://github.com/takamichih/fmplayer">98fmplayer</a> を WebAssembly に移植したものです。
+      ライセンス: <a href="LICENSE.fmplayer.txt" target="_blank">98fmplayer (BSD 2-Clause)</a>
+    </p>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
