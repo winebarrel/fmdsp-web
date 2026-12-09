@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fmdsp-web",
+  "compatibility_date": "2026-12-01",
+  // Static files only: playback runs entirely in the browser.
+  "assets": {
+    "directory": "./public"
+  }
+}

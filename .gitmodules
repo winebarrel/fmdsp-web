@@ -1,0 +1,3 @@
+[submodule "fmplayer"]
+	path = fmplayer
+	url = https://github.com/takamichih/fmplayer.git
