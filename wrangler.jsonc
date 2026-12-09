@@ -5,5 +5,8 @@
   // Static files only: playback runs entirely in the browser.
   "assets": {
     "directory": "./public"
-  }
+  },
+  // Served at fmdsp-web.<account subdomain>.workers.dev; no per-version preview URLs.
+  "workers_dev": true,
+  "preview_urls": false
 }

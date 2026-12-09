@@ -115,6 +115,7 @@ window.addEventListener('keydown', (e) => {
 // ---- Full screen layout ----
 
 const canvas = Module.canvas;
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // CSS fits the canvas to the window; render at the next integer multiple of
 // 640x400 so that the browser only ever scales the image down.
