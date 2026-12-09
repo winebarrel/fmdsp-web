@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: mymindstorm/setup-emsdk@v16
+        with:
+          version: 7.0.4
+          actions-cache-folder: emsdk-cache
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: make
+      - name: Check build outputs
+        run: test -s public/fmplayer.js && test -s public/fmplayer.wasm && test -s public/LICENSE.fmplayer.txt
+      - run: node --check public/app.js
+      - name: Validate Worker config
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"
