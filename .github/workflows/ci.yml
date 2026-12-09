@@ -42,9 +42,8 @@ jobs:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: production
     concurrency:
-      group: deploy-production
+      group: deploy
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7

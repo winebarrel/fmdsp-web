@@ -22,7 +22,7 @@ npm run dev               # make && wrangler dev
 ## Deployment
 
 Pushing to `main` builds the site and deploys it with `wrangler deploy` (see `.github/workflows/ci.yml`).
-The workflow uses the `production` environment and needs these secrets:
+The workflow needs these repository secrets:
 
 | Secret | Value |
 |---|---|
